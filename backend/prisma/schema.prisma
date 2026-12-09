@@ -1,0 +1,95 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Clasificación física del vehículo
+enum TipoVehiculo {
+  SEDAN
+  CAMIONETA
+  VAN
+  MINIBUS
+  AUTOBUS
+  CAMION
+  TRACTOCAMION
+  OTRO
+}
+
+// Función del vehículo
+enum TipoOperacion {
+  PASAJEROS
+  CARGA
+}
+
+// Modalidad de propiedad
+enum ModalidadIncorporacion {
+  PROPIO
+  RENTADO
+  PRESTADO
+  SUBCONTRATADO
+}
+
+// Estado operativo
+enum EstadoVehiculo {
+  DISPONIBLE
+  EN_RUTA
+  MANTENIMIENTO
+  FUERA_SERVICIO
+}
+
+model Empresa {
+  id          String  @id @default(uuid()) @db.Uuid
+  nombre      String
+  razonSocial String?
+  rfc         String? @unique
+  activo      Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relaciones con vehículos
+  vehiculosPropiedad Vehiculo[] @relation("EmpresaPropietaria")
+  vehiculosOperacion Vehiculo[] @relation("EmpresaOperadora")
+
+  @@map("empresas")
+}
+
+model Vehiculo {
+  id                     String                 @id @default(uuid()) @db.Uuid
+  numeroEconomico        String
+  tipoUnidad             TipoVehiculo
+  tipoOperacion          TipoOperacion
+  modalidadIncorporacion ModalidadIncorporacion
+
+  marca  String?
+  modelo String?
+  anio   Int?
+  placas String? @unique
+
+  capacidadPasajeros Int?
+  capacidadCargaKg   Decimal? @db.Decimal(12, 2)
+  capacidadVolumenM3 Decimal? @db.Decimal(12, 3)
+
+  estadoOperativo EstadoVehiculo @default(DISPONIBLE)
+  activo          Boolean        @default(true)
+
+  empresaPropietariaId String @db.Uuid
+  empresaOperadoraId   String @db.Uuid
+
+  // Relaciones con Empresa
+  empresaPropietaria Empresa @relation("EmpresaPropietaria", fields: [empresaPropietariaId], references: [id], onDelete: Restrict)
+  empresaOperadora   Empresa @relation("EmpresaOperadora", fields: [empresaOperadoraId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([empresaPropietariaId, numeroEconomico])
+  @@index([tipoOperacion, estadoOperativo])
+  @@index([empresaOperadoraId, estadoOperativo])
+  @@index([activo])
+  @@map("vehiculos")
+}
