@@ -1,0 +1,136 @@
+
+@baseUrl = http://localhost:3000/api/v1
+
+# Empresas ficticias registradas
+@empresaTraxion = 3dfa6cc3-ba64-4380-8dc0-f027e6d7d010
+@empresaProveedor = 0e6cd545-f0a7-41fd-b716-957b34ed7462
+
+### 1. Consultar catálogo de vehículos
+GET {{baseUrl}}/vehiculos
+
+
+### 2. Registrar autobús propio de Traxión
+POST {{baseUrl}}/vehiculos
+Content-Type: application/json
+
+{
+  "numeroEconomico": "BUS-001",
+  "tipoUnidad": "AUTOBUS",
+  "tipoOperacion": "PASAJEROS",
+  "modalidadIncorporacion": "PROPIO",
+  "marca": "Mercedes-Benz",
+  "modelo": "Tourismo",
+  "anio": 2024,
+  "placas": "TRX001A",
+  "capacidadPasajeros": 45,
+  "capacidadCargaKg": null,
+  "capacidadVolumenM3": null,
+  "empresaPropietariaId": "{{empresaTraxion}}",
+  "empresaOperadoraId": "{{empresaTraxion}}"
+}
+
+
+### 3. Registrar camión rentado
+POST {{baseUrl}}/vehiculos
+Content-Type: application/json
+
+{
+  "numeroEconomico": "CAM-001",
+  "tipoUnidad": "CAMION",
+  "tipoOperacion": "CARGA",
+  "modalidadIncorporacion": "RENTADO",
+  "marca": "Volvo",
+  "modelo": "FH",
+  "anio": 2023,
+  "placas": "PRV001A",
+  "capacidadPasajeros": null,
+  "capacidadCargaKg": 12000,
+  "capacidadVolumenM3": 45,
+  "empresaPropietariaId": "{{empresaProveedor}}",
+  "empresaOperadoraId": "{{empresaTraxion}}"
+}
+
+
+### 4. Intentar registrar un autobús sin capacidad
+POST {{baseUrl}}/vehiculos
+Content-Type: application/json
+
+{
+  "numeroEconomico": "BUS-002",
+  "tipoUnidad": "AUTOBUS",
+  "tipoOperacion": "PASAJEROS",
+  "modalidadIncorporacion": "PROPIO",
+  "capacidadPasajeros": null,
+  "capacidadCargaKg": null,
+  "capacidadVolumenM3": null,
+  "empresaPropietariaId": "{{empresaTraxion}}",
+  "empresaOperadoraId": "{{empresaTraxion}}"
+}
+
+### Corregir nombre de Traxión
+PATCH {{baseUrl}}/empresas/3dfa6cc3-ba64-4380-8dc0-f027e6d7d010
+Content-Type: application/json
+
+{
+  "nombre": "Traxión (empresa simulada)",
+  "razonSocial": "Empresa de demostración"
+}
+
+### 5. Registrar vehículo temporal para pruebas
+POST {{baseUrl}}/vehiculos
+Content-Type: application/json
+
+{
+  "numeroEconomico": "VAN-TEST-001",
+  "tipoUnidad": "VAN",
+  "tipoOperacion": "PASAJEROS",
+  "modalidadIncorporacion": "PROPIO",
+  "marca": "Nissan",
+  "modelo": "Urvan",
+  "anio": 2022,
+  "placas": "TEST001A",
+  "capacidadPasajeros": 15,
+  "capacidadCargaKg": null,
+  "capacidadVolumenM3": null,
+  "empresaPropietariaId": "{{empresaTraxion}}",
+  "empresaOperadoraId": "{{empresaTraxion}}"
+}
+
+
+@vehiculoPrueba = 7a6bb331-2217-4a27-b05b-2583791d2cf3
+
+
+### 6. Actualizar modelo del vehículo
+PATCH {{baseUrl}}/vehiculos/{{vehiculoPrueba}}
+Content-Type: application/json
+
+{
+  "modelo": "Urvan actualizada"
+}
+
+
+### 7. Intentar cambiar a carga sin capacidad
+PATCH {{baseUrl}}/vehiculos/{{vehiculoPrueba}}
+Content-Type: application/json
+
+{
+  "tipoOperacion": "CARGA"
+}
+
+
+### 8. Convertir vehículo de prueba a carga
+PATCH {{baseUrl}}/vehiculos/{{vehiculoPrueba}}
+Content-Type: application/json
+
+{
+  "tipoOperacion": "CARGA",
+  "capacidadPasajeros": null,
+  "capacidadCargaKg": 1200,
+  "capacidadVolumenM3": 8
+}
+
+
+### 9. Desactivar vehículo temporal
+DELETE {{baseUrl}}/vehiculos/{{vehiculoPrueba}}
+---
+GET {{baseUrl}}/vehiculos/{{vehiculoPrueba}}
