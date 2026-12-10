@@ -50,7 +50,7 @@ const [resultado, setResultado] = useState(null);
         {seccion === "operacion" && <RegistrarOperacion datos={operacion} onChange={setOperacion} />}
         {seccion === "puntos" && <PuntosAbordaje puntos={puntos} onChange={setPuntos} />}
         {seccion === "vehiculos" && ( 
-        <RegistrarVehiculos vehiculos={vehiculos} resultado={resultado} onChange={setVehiculos} />
+        <RegistrarVehiculos vehiculos={vehiculos} onChange={setVehiculos} />
         )}
         {seccion === "propuesta" && (<Propuesta operacion={operacion} puntos={puntos} vehiculos={vehiculos} resultado={resultado} onResultado={setResultado} onNavegar={setSeccion} />
         )}
