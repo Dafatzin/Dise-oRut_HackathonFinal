@@ -1,184 +1,182 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap");
 
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+:root {
+  --fondo: #eef1f4;
+  --superficie: #ffffff;
+  --tinta: rgb(208 223 0);
+  --tinta-suave: #5b6675;
+  --linea: #cdd5dd;
+  --ruta: #0f766e;
+  --ruta-clara: #d5ece9;
+  --alerta-fondo: #fbf1dc;
+  --alerta-texto: #7a4b06;
 }
 
-.hero {
-  position: relative;
+* { box-sizing: border-box; }
 
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  background: var(--fondo);
+  color: var(--tinta);
+  line-height: 1.5;
 }
 
-#center {
+button { font: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--ruta); outline-offset: 2px; }
+
+/* ---------- Layout ---------- */
+.app { display: flex; min-height: 100vh; }
+
+.menu {
+  width: 232px;
+  flex-shrink: 0;
+  background: var(--tinta);
+  color: #e8edf2;
+  padding: 24px 12px;
+}
+.menu__marca { font-size: 1.05rem; font-weight: 600; margin: 0 12px 24px; }
+.menu nav { display: flex; flex-direction: column; gap: 2px; }
+.menu__item {
+  text-align: left;
+  background: none;
+  border: 0;
+  border-left: 3px solid transparent;
+  color: inherit;
+  padding: 10px 12px;
+  border-radius: 0 6px 6px 0;
+}
+.menu__item:hover { background: rgba(255, 255, 255, 0.08); }
+.menu__item--activo { border-left-color: #5fd1c4; background: rgba(255, 255, 255, 0.12); font-weight: 600; }
+
+.contenido { flex: 1; padding: 32px; max-width: 980px; }
+
+/* ---------- Dashboard ---------- */
+.dashboard h2 { font-size: 1.75rem; margin: 0 0 4px; }
+.dashboard h3 { font-size: 1.1rem; margin: 32px 0 12px; }
+.dashboard__cabecera p { margin: 0; color: var(--tinta-suave); }
+
+.resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  margin: 24px 0 16px;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+}
+.resumen > div { padding: 16px 20px; border-right: 1px solid var(--linea); }
+.resumen > div:last-child { border-right: 0; }
+.resumen dt { color: var(--tinta-suave); font-size: 0.85rem; }
+.resumen dd { margin: 4px 0 0; font-size: 1.9rem; font-weight: 600; line-height: 1.1; }
+.resumen dd small { display: block; font-size: 0.8rem; font-weight: 400; color: var(--tinta-suave); margin-top: 4px; }
+.resumen .resumen__texto { font-size: 1.15rem; padding-top: 8px; }
+
+.aviso {
+  background: var(--alerta-fondo);
+  color: var(--alerta-texto);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 0 0 16px;
+}
+
+.enlace { background: none; border: 0; padding: 0; color: var(--ruta); text-decoration: underline; }
+
+.acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.boton {
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  padding: 8px 16px;
+  border-radius: 6px;
+}
+.boton:hover { border-color: var(--tinta-suave); }
+.boton--principal { background: var(--ruta); border-color: var(--ruta); color: #fff; }
+.boton--principal:hover { background: #0b5f58; border-color: #0b5f58; }
+
+.vacio { color: var(--tinta-suave); }
+
+/* ---------- Vehículo en ruta ---------- */
+.vehiculo-ruta {
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: 8px;
+  padding: 16px 20px 14px;
+  margin-bottom: 12px;
+}
+.vehiculo-ruta__titulo { margin: 0; }
+.vehiculo-ruta__estado { margin: 0; font-size: 0.85rem; color: var(--tinta-suave); }
+.vehiculo-ruta__estado--en-ruta { color: var(--ruta); font-weight: 500; }
+
+.ruta { position: relative; height: 70px; margin: 18px 28px 0; }
+.ruta__linea { position: absolute; top: 12px; left: 0; right: 0; height: 6px; background: var(--linea); border-radius: 3px; }
+.ruta__avance { height: 100%; background: var(--ruta); border-radius: 3px; transition: width 0.6s; }
+
+.ruta__parada {
+  position: absolute;
+  top: 7px;
+  transform: translateX(-50%);
   display: flex;
   flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
+  align-items: center;
+}
+.ruta__punto {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--superficie);
+  border: 3px solid var(--ruta);
+}
+.ruta__punto--pasada { background: var(--ruta); }
+.ruta__nombre { margin-top: 6px; font-size: 0.8rem; white-space: nowrap; color: var(--tinta-suave); }
 
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
+.ruta__vehiculo {
+  position: absolute;
+  top: 5px;
+  width: 20px;
+  height: 20px;
+  transform: translateX(-50%);
+  background: var(--tinta);
+  border: 3px solid var(--superficie);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px var(--tinta);
+  transition: left 0.6s;
 }
 
-#next-steps {
+@media (max-width: 720px) {
+  .app { flex-direction: column; }
+  .menu { width: 100%; padding: 12px; }
+  .menu nav { flex-direction: row; flex-wrap: wrap; }
+  .contenido { padding: 20px 16px; }
+  .resumen > div { border-right: 0; border-bottom: 1px solid var(--linea); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ruta__avance, .ruta__vehiculo { transition: none; }
+}
+
+.mapa-ruta {
+  margin-top: 24px;
+}
+
+.mapa-ruta h3 {
+  margin-bottom: 8px;
+}
+
+.mapa-ruta__leyenda {
   display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 14px;
 }
 
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
-  list-style: none;
-  padding: 0;
+.mapa-ruta__leyenda-item {
   display: flex;
+  align-items: center;
   gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
+  font-size: 0.9rem;
 }
 
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
-}
-
-.ticks {
-  position: relative;
-  width: 100%;
-
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
-  }
-
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
-  }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
-  }
+.mapa-ruta__leyenda-item span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
 }
